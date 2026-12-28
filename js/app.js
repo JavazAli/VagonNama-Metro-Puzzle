@@ -42,13 +42,13 @@
 
   const creator = C.creator;
   const contact = `<aside class="creator-card">
-    <p>سازندهٔ تجربهٔ تعاملی <b>${creator.name}</b></p>
-    <div dir="ltr">
-      <a href="https://github.com/${creator.github}" target="_blank" rel="noopener noreferrer" aria-label="گیت‌هاب ${creator.name}">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.1.82-.26.82-.58v-2.23c-3.34.72-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.21.09 1.85 1.24 1.85 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.66-.31-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18a4.63 4.63 0 0 1 1.24 3.22c0 4.61-2.81 5.62-5.49 5.92.43.37.82 1.1.82 2.22v3.3c0 .32.22.69.83.57A12 12 0 0 0 12 .5Z"/></svg>${creator.github}
+    <p>ارتباط با سازندهٔ تجربهٔ تعاملی</p>
+    <div>
+      <a href="https://github.com/${creator.github}" target="_blank" rel="noopener noreferrer" aria-label="گیت‌هاب" title="گیت‌هاب">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.1.82-.26.82-.58v-2.23c-3.34.72-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.21.09 1.85 1.24 1.85 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.66-.31-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18a4.63 4.63 0 0 1 1.24 3.22c0 4.61-2.81 5.62-5.49 5.92.43.37.82 1.1.82 2.22v3.3c0 .32.22.69.83.57A12 12 0 0 0 12 .5Z"/></svg>
       </a>
-      <a href="https://t.me/${creator.telegram}" target="_blank" rel="noopener noreferrer" aria-label="تلگرام @${creator.telegram}">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#229ED9"/><path fill="white" d="M5 11.6 18.2 6.4q.9-.3.7.8l-2 10q-.2 1-1.1.5l-4.4-3.2-2.1 2-.3-3.2 7.2-5.2-8.5 4.7-2.8-.7q-.8-.2.1-.5Z"/></svg>@${creator.telegram}
+      <a href="https://t.me/${creator.telegram}" target="_blank" rel="noopener noreferrer" aria-label="تلگرام" title="تلگرام">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.2 2.8 1.6 10.7q-1.6.7.1 1.3l5.2 1.6 12.2-7.7q.8-.4.3.2l-10 9-.4 5.3q.7 0 1.1-.5l2.5-2.4 5.3 3.9q1.5.8 1.9-.9l3.4-16.2q.3-2-1-1.5Z"/></svg>
       </a>
     </div>
   </aside>`;
@@ -57,9 +57,9 @@
     <dialog aria-labelledby="about-title">
       <form method="dialog"><button aria-label="بستن">×</button></form>
       <h2 id="about-title">دربارهٔ واگن‌نما</h2>
-      <p>${C.about}</p><p class="note">${C.course}</p>
-      <h3>اعضای گروه</h3>
-      <p>${C.team.map(member => member.name).join('، ')}</p>
+      <p>${C.about}</p>
+      <ul class="about-team" aria-label="اعضای گروه">${C.team.map(member => `<li>${Art.mascot(member.mascot)}<b>${member.name}</b></li>`).join('')}</ul>
+      <div class="about-course"><img src="assets/sharif.png" alt="دانشگاه صنعتی شریف" width="44" height="44"><p>${C.course}</p></div>
       ${contact}
     </dialog>
   </footer>`);

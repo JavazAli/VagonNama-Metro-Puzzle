@@ -269,17 +269,21 @@ body[data-ch="0"] main{padding-top:clamp(14px,3vh,34px)}
 .project-footer{margin:-60px auto 0;padding:0 var(--gut) 26px;text-align:center}
 .project-footer button{border:0;background:transparent;color:var(--fg2);font-size:14px;padding:8px 12px}
 .project-footer>button:hover{text-decoration:underline;text-underline-offset:5px}
-.project-footer dialog{width:min(92vw,540px);max-height:88dvh;border:2px solid var(--ink);border-radius:18px;background:var(--paper);color:var(--ink);padding:24px;text-align:right;--fg2:var(--ink-2)}
+.project-footer dialog{width:min(92vw,660px);max-height:88dvh;border:2px solid var(--ink);border-radius:18px;background:var(--paper);color:var(--ink);padding:30px 22px 18px;text-align:center;--fg2:var(--ink-2)}
 .project-footer dialog::backdrop{background:#10182F85}
-.project-footer form{float:left}
+.project-footer form{position:absolute;top:8px;left:8px}
 .project-footer form button{font-size:26px;line-height:1;padding:4px 10px}
-.project-footer h3,.project-footer p{margin-top:12px}
-.creator-card{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;margin-top:24px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:14px 20px;font-size:15px}
+.project-footer dialog>p{margin-top:6px;font-size:16px}
+.about-team{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:24px 0}
+.about-team li{display:flex;flex-direction:column;align-items:center;gap:6px}
+.about-team .mascot{width:min(90%,112px)}
+.about-team b{font:400 clamp(18px,2.4vw,22px)/1.35 var(--display)}
+.about-course{display:flex;align-items:center;justify-content:center;gap:12px;border-top:1px solid var(--line);padding-top:18px;font-size:14px;color:var(--ink-2)}
+.creator-card{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 12px;margin-top:16px;color:var(--ink-2);font-size:13px}
 .creator-card p{margin:0}
-.creator-card b{margin-right:8px}
-.creator-card div,.creator-card a{display:flex;align-items:center;gap:7px}
-.creator-card div{gap:18px;flex-wrap:wrap}
-.creator-card a{font-size:14px;text-decoration:none}
-.creator-card a:hover{text-decoration:underline}
-.creator-card svg{width:20px;height:20px}
+.creator-card div,.creator-card a{display:flex;align-items:center;justify-content:center}
+.creator-card a{width:34px;height:34px;border-radius:50%;color:var(--ink)}
+.creator-card a:hover,.creator-card a:focus-visible{background:var(--orange-soft)}
+.creator-card svg{width:19px;height:19px}
+@media(max-width:540px){.project-footer dialog{padding-inline:12px}.about-team{gap:5px}.about-team b{font-size:17px}.about-course{font-size:13px}.project-footer dialog>p{font-size:14px}}
 @media print{.project-footer{display:none}}
