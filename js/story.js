@@ -90,6 +90,7 @@
       clock.textContent = c.arriving; d.mood('off'); $$('.btn', d.el).forEach(b => { b.disabled = true; }); st.root.scrollIntoView({ block: 'center', behavior: UI.reduced() ? 'auto' : 'smooth' });
       await st.arrive(rec.supply); st.setFog(null); $$('.mark', st.root).forEach(m => m.remove());
       const ok = rec.demand[j] < rec.supply[j]; await st.board(rec); st.placePin(j, ok ? c.boarded : c.missed, ok ? 'ok' : '');
+      if (root.isConnected) App.sound?.(ok ? 'board' : 'miss');
       const mad = Array.from(st.agents.values()).filter(a => a.mood === 'angry'); if (mad[8]) st.bubble(mad[8].id, C.ch3.bubbles[0], 5000);
       const L = archetype(j, walk, S.access), k = L.indexOf(Math.max(...L));
       Object.assign(S, { spot: j, walk, boarded: ok, type: Sim.TYPES[k] }); App.save();
@@ -222,7 +223,7 @@
           <div class="op-a"><b>${fa(k.a)} نفر / ۳۰ جا</b>${queue(k.a)}</div><div class="op-mid"><span class="op-sign">${Art.sign('off')}</span><span>۱۷ ثانیه راه</span></div>
           <div class="op-b ${k.lock ? 'is-w' : ''}">${k.stale ? `<b>؟ نفر / ۳۰ جا</b><p class="op-late">${Art.icon('clock')} آخرین خبر: ۲۰ دقیقه پیش</p>` : `<b>${fa(k.b)} نفر / ۳۰ جا</b>${k.lock ? `<p class="op-late">${Art.icon('lock')} ویژهٔ بانوان</p>` : ''}${queue(k.b)}`}</div></div>
           <div class="btns op-btns">${btn(c.onBtn, 'a1', 'mint', 'left')}${btn(c.offBtn, 'a0', 'alt')}<span class="note">${fa(i + 1)} از ${fa(c.cases.length)}</span></div>`);
-        const ans = v => { const good = v === k.on; if (good) ok++; d.mood(good ? 'happy' : 'sad'); $('.op-sign', q).innerHTML = Art.sign(k.on ? 'left' : 'off'); $('.op', q).classList.toggle('lit', k.on);
+        const ans = v => { const good = v === k.on; App.sound?.(good ? 'board' : 'miss'); if (good) ok++; d.mood(good ? 'happy' : 'sad'); $('.op-sign', q).innerHTML = Art.sign(k.on ? 'left' : 'off'); $('.op', q).classList.toggle('lit', k.on);
           $('.op-btns', q).innerHTML = `<p class="lead pop"><b>${good ? c.good : c.bad}</b> ${k.why}</p>${btn(i + 1 < c.cases.length ? 'بعدی' : 'نتیجه', 'n', 'small', 'left')}`; on(q, 'n', () => { i++; if (i < c.cases.length) show(); else fin(); }); $('[data-act=n]', q).focus({ preventScroll: true }); };
         on(q, 'a1', () => ans(true)); on(q, 'a0', () => ans(false));
       }

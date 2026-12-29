@@ -43,6 +43,11 @@ body[data-ch="0"] :focus-visible{outline-color:var(--ink)}main:focus-visible{out
 .stops li:first-child span{inset-inline-start:0}.stops li:last-child span{inset-inline-end:0}
 .stops button:hover span,.stops button:focus-visible span{opacity:1}
 .where{display:none}
+.sound-toggle{width:36px;height:36px;flex:none;border:2px solid currentColor;border-radius:12px;background:transparent;color:var(--fg);padding:6px;vertical-align:middle}
+.sound-toggle svg{width:100%;height:100%;display:block}
+.sound-toggle[aria-pressed="true"] .muted,.sound-toggle[aria-pressed="false"] .waves{display:none}
+.sound-toggle:hover,.sound-toggle:focus-visible{background:var(--orange-soft);color:var(--ink)}
+@media(max-width:760px){.sound-toggle{width:34px;height:34px}}
 @media (max-width:760px){.line{gap:10px;padding-block:6px}.brand{font-size:20px}.stops{position:fixed;inset:55px 0 auto;margin:0;flex-direction:column;background:var(--paper);color:var(--ink);--fg:var(--ink);--bg:var(--paper);border-bottom:3px solid var(--ink);padding:10px 18px 16px;transform:translateY(-120%);visibility:hidden;transition:.3s}
   .stops.open{transform:none;visibility:visible}.stops::before,.stops .fill{display:none}.stops li{display:block}.stops button{width:100%;height:44px;display:flex;align-items:center;gap:14px}.stops button span{position:static;opacity:1;background:none;color:inherit;font-size:16px}
   .where{display:flex;flex:1;align-items:center;justify-content:flex-end;gap:10px;border:0;background:none;font-size:14px;padding:8px 0;min-height:44px}}

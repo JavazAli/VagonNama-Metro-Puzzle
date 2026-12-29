@@ -16,6 +16,13 @@
 <header class="line">
   <button type="button" class="brand" aria-label="واگن‌نما، بازگشت به ورودی">واگن‌نما</button>
   <nav aria-label="ایستگاه‌های داستان" style="flex:1;display:flex"><ol class="stops"></ol><button type="button" class="where" aria-expanded="false"></button></nav>
+  <button type="button" class="sound-toggle" aria-label="موسیقی و افکت‌های صوتی" aria-pressed="true" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/>
+      <path class="waves" d="M16 9q3 3 0 6M19 6q6 6 0 12"/>
+      <path class="muted" d="m16 10 5 5m0-5-5 5"/>
+    </svg>
+  </button>
 </header>
 <main id="main" tabindex="-1">
   <noscript><h1>آخرین فرصت برای سوار شدن!</h1><p>این تجربه تعاملیه و به جاوااسکریپت نیاز داره. گزارش پژوهش: <a href="docs/VagonNama-Peak.pdf">PDF فارسی</a></p></noscript>
@@ -31,5 +38,6 @@
 <script src="js/story.js"></script>
 <script src="js/lab.js"></script>
 <script src="js/app.js"></script>
+<script src="js/sound.js"></script>
 </body>
 </html>
