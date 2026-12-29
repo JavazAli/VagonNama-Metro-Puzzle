@@ -10,12 +10,12 @@
   music.loop = true;
   music.preload = 'none';
   const clips = new Map();
-  let started = false;
   let playing = null;
 
   function updateButton() {
-    toggle.setAttribute('aria-pressed', String(enabled));
-    toggle.title = enabled ? 'قطع صدا' : 'روشن کردن صدا';
+    const active = enabled && !music.paused;
+    toggle.setAttribute('aria-pressed', String(active));
+    toggle.title = active ? 'قطع صدا' : 'روشن کردن صدا';
   }
   function stopEffect() {
     if (!playing) return;
@@ -24,15 +24,16 @@
     playing = null;
   }
   function sync() {
-    if (enabled && started && !document.hidden) {
-      if (music.paused) music.play().catch(() => { /* Wait for another user gesture. */ });
+    if (enabled && !document.hidden) {
+      if (music.paused) music.play().catch(updateButton);
     } else {
       music.pause();
       stopEffect();
     }
+    updateButton();
   }
   function play(name) {
-    if (!enabled || !started || document.hidden) return;
+    if (!enabled || document.hidden) return;
     if (!clips.has(name)) clips.set(name, new Audio('assets/audio/' + name + '.mp3'));
     stopEffect();
     playing = clips.get(name);
@@ -41,11 +42,12 @@
   }
 
   window.App.sound = play;
-  updateButton();
+  music.addEventListener('playing', updateButton);
+  music.addEventListener('pause', updateButton);
+  sync();
   toggle.hidden = false;
   toggle.addEventListener('click', () => {
-    enabled = !enabled;
-    started = true;
+    enabled = music.paused;
     try { sessionStorage.setItem(key, enabled ? 'on' : 'off'); } catch (e) { /* private browsing */ }
     updateButton();
     sync();
@@ -54,7 +56,6 @@
   document.addEventListener('click', event => {
     const button = event.target.closest('button');
     if (!button || button === toggle || !enabled) return;
-    started = true;
     sync();
     const action = button.dataset.act;
     if (action === 'sw' && button.getAttribute('aria-checked') !== 'true') play('light');
