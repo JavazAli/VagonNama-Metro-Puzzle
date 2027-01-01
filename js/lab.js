@@ -213,7 +213,7 @@
       st.halt(); st.clear(); hourTrace = { trace: Sim.simulateHour(sc, inputs, h, true), meta: id => Sim.traits(sc, inputs, h, id) }; const T = hourTrace.trace[Sim.POLICIES.indexOf(view)].trains; let n = 0;
       $('.typ', root).textContent = `این ساعت، نزدیک‌ترین ساعت به میانگینِ ${fa(sc.reps)} ساعته. هر آدمک یک مسافر.`;
       if (UI.reduced()) { frozen(); return; } st.speed = 3;
-      for (let k = 0; k < 6; k++) { $('.tally', root).textContent = `قطار ${fa(k + 1)} از ۶، جامونده تا حالا: ${fa(n)}`; await st.playTrain(T[k], hourTrace.meta, { spread: 900, pause: 200, onBoard: r => { n += r.left; } }); if (my !== token) return; }
+      for (let k = 0; k < 6; k++) { $('.tally', root).textContent = `قطار ${fa(k + 1)} از ۶، جامونده تا حالا: ${fa(n)}`; await st.playTrain(T[k], hourTrace.meta, { react: k === 0, spread: 900, pause: 200, onBoard: r => { n += r.left; } }); if (my !== token) return; }
       st.speed = 1; $('.tally', root).textContent = `${short[view]}: ${fa(n)} مورد در این ساعت`;
     }
     paint(); missions(true); go();

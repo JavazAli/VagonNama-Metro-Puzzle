@@ -33,7 +33,7 @@
     i = Math.max(0, Math.min(N - 1, i)); if (moving || i === current) return;
     const set = () => { if (location.hash !== '#' + i) history.pushState(null, '', '#' + i); };
     if (current < 0 || UI.reduced()) { set(); show(i); return; }
-    App.sound?.('door');
+    App.sound?.('close');
     moving = true; $('.doors .led').textContent = t(C.ui.goto, { x: C.chapters[i] }); doors.classList.add('shut');
     setTimeout(() => { set(); show(i); setTimeout(() => { doors.classList.remove('shut'); moving = false; }, 420); }, 460);
   };

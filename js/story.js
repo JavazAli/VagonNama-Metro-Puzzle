@@ -90,7 +90,7 @@
       clock.textContent = c.arriving; d.mood('off'); $$('.btn', d.el).forEach(b => { b.disabled = true; }); st.root.scrollIntoView({ block: 'center', behavior: UI.reduced() ? 'auto' : 'smooth' });
       await st.arrive(rec.supply); st.setFog(null); $$('.mark', st.root).forEach(m => m.remove());
       const ok = rec.demand[j] < rec.supply[j]; await st.board(rec); st.placePin(j, ok ? c.boarded : c.missed, ok ? 'ok' : '');
-      if (root.isConnected) App.sound?.(ok ? 'board' : 'miss');
+      if (root.isConnected && ok) App.sound?.('board');
       const mad = Array.from(st.agents.values()).filter(a => a.mood === 'angry'); if (mad[8]) st.bubble(mad[8].id, C.ch3.bubbles[0], 5000);
       const L = archetype(j, walk, S.access), k = L.indexOf(Math.max(...L));
       Object.assign(S, { spot: j, walk, boarded: ok, type: Sim.TYPES[k] }); App.save();
@@ -209,7 +209,7 @@
       const end = () => { a = sum(A.map(r => r.left)); b = sum(B.map(r => r.left)); paint(); led.textContent = 'پایان ساعت'; $('.btns', q).innerHTML = ''; $('.btns', q).insertAdjacentHTML('beforebegin', `<p class="lead pop"><b>${t(c.hourRes, { a, b })}</b></p><p class="note">${c.hourP}</p>`); $('.btns', q).innerHTML = btn(c.gameBtn, 'game', '', 'left'); on(q, 'game', game); App.done(4); };
       let skipped = false; on(q, 'skip', () => { skipped = true; st.halt(); st.speed = 1; st.clear(); st.populate(Object.assign({}, B[5]), w.meta, { animate: false }); end(); });
       st.speed = 2.6;
-      for (let k = 0; k < 6 && !skipped; k++) { led.textContent = `قطار ${fa(k + 1)} از ۶`; await st.playTrain(B[k], w.meta, { spread: 900, pause: 200, onBoard: () => { a += A[k].left; b += B[k].left; paint(); } }); }
+      for (let k = 0; k < 6 && !skipped; k++) { led.textContent = `قطار ${fa(k + 1)} از ۶`; await st.playTrain(B[k], w.meta, { react: k === 0, spread: 900, pause: 200, onBoard: () => { a += A[k].left; b += B[k].left; paint(); } }); }
       if (!skipped) { st.speed = 1; end(); }
     }
 

@@ -208,6 +208,8 @@
     moveTrain() { if (!this.trainG) return; const o = this.trainPos * (this.vertical ? this.H + 60 : this.W + 60); this.trainOff = o; this.trainG.setAttribute('transform', this.vertical ? `translate(0 ${-o})` : `translate(${o} 0)`); }
     slideTrain(from, to, ms) {
       this.trainPos = from; this.moveTrain(); if (reduced()) { this.trainPos = to; this.moveTrain(); this.kick(); return this.wait(60); }
+      if (from === -1 && this.speed < 2) window.App.sound?.('roll');
+      if (to === 1 && this.speed < 2) window.App.sound?.('depart');
       const t0 = performance.now(), d = ms / this.speed; this.trainAnim = { from, to, t0, d }; this.kick(); return this.wait(d + 40, true);
     }
     arrive(supply) { this.supply = supply.slice(); this.taken = new Array(S).fill(0); this.svg.classList.remove('open'); return this.slideTrain(-1, 0, 1500).then(() => { this.svg.classList.add('open'); return this.wait(260); }); }
@@ -221,7 +223,21 @@
         const d = this.doorPoint(j, a), t = start + (a.seat * 34 + (direct ? 0 : 900)) / this.speed; a.shrinkAt = t;
         last = Math.max(last, this.walk(a, [d, p], t, .3 * this.speed));
       });
-      this.kick(); return this.wait(last - now + 120, true).then(() => { rec.ids.forEach((id, x) => { const a = this.agents.get(id); if (a && rec.via[x] < 0) a.mood = 'angry'; }); this.kick(); });
+      this.kick();
+      return this.wait(last - now + 120, true).then(() => {
+        let missed = false;
+        rec.ids.forEach((id, x) => {
+          const agent = this.agents.get(id);
+          if (agent && rec.via[x] < 0) {
+            agent.mood = 'angry';
+            missed = true;
+          }
+        });
+        if (missed && this.speed < 2 && this.root.isConnected) {
+          window.App.sound?.('grumble');
+        }
+        this.kick();
+      });
     }
     depart() {
       this.svg.classList.remove('open');
@@ -235,7 +251,13 @@
       await this.populate(rec, meta, { spread: opt.spread || 1500 });
       const active = rec.signs.filter(s => s.moved.length);
       if (rec.signs.length) { this.showSigns(rec); if (active.length) { await this.wait(260); await this.redistribute(rec, rec.final); } this.clearFlows(); }
-      await this.arrive(rec.supply); await this.board(rec); if (opt.onBoard) opt.onBoard(rec); await this.wait(opt.pause || 350); this.setSigns({}); await this.depart();
+      await this.arrive(rec.supply);
+      await this.board(rec);
+      if (opt.onBoard) opt.onBoard(rec);
+      if (opt.react && rec.left) window.App.sound?.('grump');
+      await this.wait(opt.pause || 350);
+      this.setSigns({});
+      await this.depart();
     }
 
     /* ---------------------------------------------------------------- signs, counts, highlights */
@@ -266,7 +288,7 @@
       if (ms) this.wait(ms).then(() => b.remove()); return b;
     }
     marker(along, icon, text, depth) { const p = this.pt(along, depth === undefined ? this.depth * .9 : depth), d = document.createElement('div'); d.className = 'mark'; d.innerHTML = Art.icon(icon) + `<span>${text}</span>`; d.style.cssText = `left:${p.x}px;top:${p.y}px`; this.ui.appendChild(d); return d; }
-    halt() { this.waits.forEach(w => clearTimeout(w.t)); this.waits.clear(); this.trainAnim = null; } // abandon the running sequence
+    halt() { window.App.stopSceneSound?.(); this.waits.forEach(w => clearTimeout(w.t)); this.waits.clear(); this.trainAnim = null; } // abandon the running sequence
     clearBubbles() { this.ui.querySelectorAll('.bubble').forEach(b => b.remove()); }
     say(t) { this.live.textContent = t; }
 
