@@ -208,8 +208,7 @@
     moveTrain() { if (!this.trainG) return; const o = this.trainPos * (this.vertical ? this.H + 60 : this.W + 60); this.trainOff = o; this.trainG.setAttribute('transform', this.vertical ? `translate(0 ${-o})` : `translate(${o} 0)`); }
     slideTrain(from, to, ms) {
       this.trainPos = from; this.moveTrain(); if (reduced()) { this.trainPos = to; this.moveTrain(); this.kick(); return this.wait(60); }
-      if (from === -1 && this.speed < 2) window.App.sound?.('roll');
-      if (to === 1 && this.speed < 2) window.App.sound?.('depart');
+      if (from === -1 && this.visible && this.speed < 2) window.App.sound?.('roll');
       const t0 = performance.now(), d = ms / this.speed; this.trainAnim = { from, to, t0, d }; this.kick(); return this.wait(d + 40, true);
     }
     arrive(supply) { this.supply = supply.slice(); this.taken = new Array(S).fill(0); this.svg.classList.remove('open'); return this.slideTrain(-1, 0, 1500).then(() => { this.svg.classList.add('open'); return this.wait(260); }); }
@@ -233,7 +232,7 @@
             missed = true;
           }
         });
-        if (missed && this.speed < 2 && this.root.isConnected) {
+        if (missed && this.visible && this.speed < 2 && this.root.isConnected && document.body.dataset.ch !== '1') {
           window.App.sound?.('grumble');
         }
         this.kick();
@@ -254,7 +253,6 @@
       await this.arrive(rec.supply);
       await this.board(rec);
       if (opt.onBoard) opt.onBoard(rec);
-      if (opt.react && rec.left) window.App.sound?.('grump');
       await this.wait(opt.pause || 350);
       this.setSigns({});
       await this.depart();
